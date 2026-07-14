@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fable 5 × Obsidian 最強活用 — プレゼントキット</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#D9774F; --brand-deep:#C15640; --brand-soft:rgba(217,119,79,.10); --brand-line:rgba(217,119,79,.30);
+  --accent:#D9774F; --accent-deep:#B24E33; --accent-soft:rgba(217,119,79,.14);
+  --bg:#F1ECE3; --paper:#FBF8F2; --ink:#2A2620; --ink-mid:#6E6557; --line:#E4D9C7;
+  --head:'M PLUS Rounded 1c';
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans JP',-apple-system,'Hiragino Sans','Yu Gothic',sans-serif;line-height:1.7;}
+.draft-tag{background:var(--brand-deep);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:7px;letter-spacing:.4px;}
+.doc{max-width:900px;margin:0 auto;background:var(--paper);box-shadow:0 0 60px rgba(0,0,0,.08);overflow:hidden;}
+.hero{position:relative;background:linear-gradient(160deg,var(--brand-soft) 0%,var(--bg) 70%);padding:44px 48px 38px;border-bottom:3px solid var(--brand-line);overflow:hidden;}
+.hero .coin{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--accent);opacity:.15;top:-48px;right:-30px;}
+.hero .chan{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;}
+.eyebrow{font-family:var(--head);font-weight:900;color:var(--brand-deep);letter-spacing:2px;font-size:12.5px;margin-bottom:10px;}
+h1{font-family:var(--head);font-weight:900;font-size:32px;line-height:1.28;color:var(--ink);}
+h1 .hl{color:var(--brand-deep);} .hl{color:var(--brand-deep);font-weight:700;} .hl-a{color:var(--accent-deep);font-weight:700;}
+.hero p.sub{font-size:15.5px;color:var(--ink-mid);font-weight:700;margin-top:12px;max-width:660px;}
+section{padding:34px 48px;border-bottom:1px solid var(--line);}
+h2{font-family:var(--head);font-weight:900;font-size:22px;color:var(--ink);margin-bottom:6px;}
+h2 .no{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:16px;align-items:center;justify-content:center;margin-right:10px;box-shadow:0 2px 0 var(--accent-deep);vertical-align:middle;}
+p.desc{font-size:14.5px;color:var(--ink-mid);margin:6px 0 12px;}
+.chk{list-style:none;margin:8px 0 14px;} .chk li{font-size:14px;color:var(--ink);padding:5px 0 5px 24px;position:relative;} .chk li::before{content:'✔';position:absolute;left:2px;color:var(--brand);font-weight:900;}
+pre.prompt{background:var(--ink);color:#ECECEA;border-radius:12px;padding:16px 18px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.65;max-height:420px;overflow-y:auto;margin:6px 0 12px;}
+.btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent);border:2px solid var(--brand);color:var(--ink);border-radius:999px;padding:9px 20px;font-family:var(--head);font-weight:900;font-size:13.5px;cursor:pointer;text-decoration:none;}
+.btn:hover{filter:brightness(1.04);}
+.btn.ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--brand-deep);}
+.btn.sm{padding:7px 16px;font-size:12.5px;}
+.linkcard{border:2px solid var(--brand);border-radius:16px;padding:20px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--brand-soft);}
+.linkcard .cnt{font-family:var(--head);font-weight:900;color:var(--brand-deep);font-size:22px;}
+.linkcard .cnt small{display:block;font-size:12px;color:var(--ink-mid);font-weight:700;}
+.note{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:16px 18px;font-size:14px;color:var(--ink);margin-top:8px;}
+.note b{color:var(--brand-deep);}
+ol.steps{margin:8px 0 0 20px;font-size:15px;color:var(--ink);} ol.steps li{margin-bottom:6px;}
+footer{background:var(--ink);color:#EBEBE7;padding:28px 48px;font-size:13px;}
+footer a{color:var(--accent);text-decoration:none;}
+.kitno{font-family:var(--head);font-weight:900;color:var(--accent-deep);font-size:13px;letter-spacing:1px;}
+/* 「N選」専用ページ（prompts100.html等）用の共通クラス。単体present.htmlでは未使用でも定義だけ残す */
+.catnav{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 48px;display:flex;flex-wrap:wrap;gap:7px;z-index:20;}
+.catnav a{font-size:12.5px;font-weight:700;color:var(--brand-deep);text-decoration:none;background:var(--brand-soft);border:1px solid var(--line);border-radius:999px;padding:5px 12px;}
+.catnav a:hover{border-color:var(--brand);}
+.icard{background:var(--bg);border:1.5px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:16px 18px;margin-bottom:14px;}
+.ititle{font-family:var(--head);font-weight:900;font-size:16px;color:var(--ink);}
+.imeta{font-size:12.5px;color:var(--ink-mid);margin:4px 0 8px;}
+</style>
+</head>
+<body>
+<div class="doc"><div class="hero"><span class="coin"></span><div class="chan"><img src="data:image/jpeg;base64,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" alt="ClaudeCode" style="width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.14);"><b style="font-family:var(--head);font-weight:900;font-size:14px;color:var(--brand-deep);">ClaudeCodeチャンネル</b></div><div class="eyebrow">🎁 PRESENT KIT</div><h1><span class="hl">Fable 5 × Obsidian</span><br>プレゼントキット（4点）</h1><p class="sub">記憶構造テンプレート、活用術100選、推奨プラグイン、厳選メモアプリを、コピー／ダウンロードで受け取れます。</p></div>
+  <section id="kit1"><div class="kitno">KIT 1 / 4</div><h2><span class="no">1</span>Obsidianに入れておく記憶構造テンプレート</h2><p class="desc">Rules・Project・Knowledge・MOC・Memory・Outputを分けたVaultのひな形です。Claude Codeが読む入口としてCLAUDE.mdも含みます。</p><ul class="chk"><li>全文Markdownをコピー／ダウンロードできる</li><li>Project・Source・Decisionなどの実ファイル一式を開ける</li><li>公開・秘密情報・大量編集の安全ルールを含む</li></ul><pre class="prompt" id="p1"># Obsidian × Claude Code 記憶構造テンプレート
+
+以下は配布フォルダに含まれる実用ファイルです。ファイル見出しのパスに合わせて保存すると、Vaultの土台として使えます。
+
+## .gitignore
+
+```text
+.DS_Store
+.obsidian/workspace*.json
+.trash/
+*.env
+.env*
+secrets/
+```
+
+## 00_Inbox/README.md
+
+```markdown
+# Inbox
+
+保存先を決める前の一時置き場。週次レビューで次のいずれかへ移す。
+
+- 今日だけの記録 → `01_Daily`
+- 長く使う一つの論点 → `02_Knowledge`
+- 期限と成果物がある仕事 → `10_Projects`
+- 継続領域 → `20_Areas`
+- 再利用する判断・指摘・失敗 → `40_Memory`
+- 不要 → 削除候補として人へ確認
+
+Inboxを長期保管庫にしない。
+```
+
+## 01_Daily/README.md
+
+```markdown
+# Daily Notes
+
+`YYYY-MM-DD.md`で作成する。気づき、作業記録、未整理の考えを低い摩擦で残す場所。
+
+Dailyへ書いた内容は、そのまま永続ルールにしない。週次レビューで再利用価値があるものだけProject、Knowledge、Memoryへ昇格する。
+
+テンプレート: [[99_Templates/Daily]]
+```
+
+## 02_Knowledge/README.md
+
+```markdown
+# Knowledge
+
+1ノート1論点で、自分が理解・判断した内容を置く。
+
+良いタイトルは、本文を開く前に主張や問いが分かる。
+
+- 広すぎる: `AIについて.md`
+- 読みやすい: `外部記憶は保存と参照を分けて考える.md`
+
+本文には要点、自分の解釈、使う条件、使わない条件、出典、確認日、関連Projectを置く。
+
+テンプレート: [[99_Templates/Knowledge]]
+```
+
+## 03_MOCs/README.md
+
+```markdown
+# MOCs
+
+MOC（Map of Content）はテーマ別の判断地図。リンク一覧だけでなく、読む順番、対象者、採用する論点、矛盾、未確認事項を書く。
+
+例:
+
+```markdown
+# YouTube制作 MOC
+
+## 初めて読む
+- [[視聴者の課題]]
+- [[チャンネルの価値提案]]
+
+## 企画時に読む
+- [[過去動画の重複チェック]]
+- [[一次情報の確認ルール]]
+
+## 現在の論点
+- AとBは前提が異なる。今回の動画ではAを採用する。
+```
+```
+
+## 10_Projects/README.md
+
+```markdown
+# Projects
+
+期限、成果物、完了条件がある仕事を置く。Projectノートは人とAIの共通の引き継ぎ書にする。
+
+各Projectに含める項目:
+
+- 目的と対象者
+- 成果物と保存先
+- やること / やらないこと
+- 参照Source / Knowledge / MOC
+- 決定済み
+- 現在地
+- 次の一手
+- 確認待ち
+- 完了条件
+
+終了したProjectは`90_Archive`へ移し、再利用するDecisionだけMemoryへ残す。
+
+テンプレート: [[99_Templates/Project]]
+```
+
+## 20_Areas/README.md
+
+```markdown
+# Areas
+
+期限のない継続領域を置く。例: YouTube、X、商品、学習、健康、顧客対応。
+
+Areaには次を置く。
+
+- 維持する基準
+- 現在の状態
+- 関連するMOCとProject
+- 定期レビューの頻度
+
+成果物をArea内へ積み上げず、完成物は`50_Outputs`へ置く。
+```
+
+## 30_Rules/Publishing.md
+
+```markdown
+# Publishing
+
+外部へ出る台本、スライド、投稿下書きの確認項目。
+
+- [ ] 事実、推測、提案を区別した
+- [ ] 最新仕様・料金・規約を公式情報で確認した
+- [ ] 出典URLと確認日を残した
+- [ ] 効果を保証する表現を避けた
+- [ ] 第三者の字幕・記事を長く転載していない
+- [ ] 個人情報・秘密情報・内部パスを除いた
+- [ ] チャンネルやブランドの方針に合う
+- [ ] 公開・投稿は人が最終確認する
+```
+
+## 30_Rules/Security.md
+
+```markdown
+# Security
+
+## 保存しない情報
+
+- APIキー、トークン、パスワード、秘密鍵
+- 契約上保存できない顧客情報
+- 公開範囲が不明な個人情報
+
+## AIに読ませる前
+
+- 利用するモデルとサービスのデータ取り扱いを確認する
+- 公開情報、社内情報、機密情報を区分する
+- 必要な範囲だけを作業フォルダへ置く
+
+## 変更前
+
+- 大量編集はテストVaultまたは小さな範囲で試す
+- Git、Sync履歴、外部バックアップなど復元手段を用意する
+- 削除と上書きは人へ確認する
+
+## Community Plugins
+
+- Restricted Modeから始める
+- 目的、配布元、更新状況、権限を確認する
+- 一度に複数導入せず、問題発生時に切り分けられるようにする
+```
+
+## 40_Memory/Business.md
+
+```markdown
+# Business
+
+## Purpose
+
+- [誰に、どんな価値を届けるか]
+
+## Products / Channels
+
+- [商品・サービス・チャンネル]
+
+## Audience
+
+- [対象者、困りごと、前提知識]
+
+## Principles
+
+- [継続して守る判断基準]
+
+## Metrics
+
+- [見る指標と、見ない指標]
+
+## Sources
+
+- [公式資料や事業計画へのリンク]
+```
+
+## 40_Memory/Decisions.md
+
+```markdown
+# Decisions
+
+## 記録形式
+
+### YYYY-MM-DD — [判断]
+
+- Decision:
+- Why:
+- Alternatives:
+- Evidence:
+- Owner:
+- Revisit when:
+- Related project:
+
+## Records
+
+&lt;!-- 新しい判断を上へ追加。前提が変わったら現行状態を明記する。 --&gt;
+```
+
+## 40_Memory/Failures.md
+
+```markdown
+# Failures
+
+同じ失敗を再発させないための記録。単なるエラーログではなく、原因と再発防止まで書く。
+
+## 記録形式
+
+### YYYY-MM-DD — [失敗パターン]
+
+- Symptom:
+- Cause:
+- Fix:
+- Prevention:
+- Scope:
+- Verified by:
+- Related project:
+
+## Records
+
+&lt;!-- 新しい失敗パターンだけを追加する。既知のものは既存項目を更新する。 --&gt;
+```
+
+## 40_Memory/Feedback.md
+
+```markdown
+# Feedback
+
+次回も使う具体的な指摘だけを残す。一度の好みや一時的な修正はProjectへ置く。
+
+## 記録形式
+
+### YYYY-MM-DD — [短いルール名]
+
+- Context:
+- Feedback:
+- Apply when:
+- Do not apply when:
+- Example:
+- Source project:
+
+## Records
+
+&lt;!-- 重複した指摘は統合する。 --&gt;
+```
+
+## 40_Memory/MEMORY.md
+
+```markdown
+# Memory Index
+
+毎回読む可能性が高い、短い索引。詳細をここへ集約しない。
+
+## 人と事業
+
+- [[User]] — 安定したプロフィールと好み
+- [[Business]] — 事業、顧客、商品、継続方針
+
+## 学習履歴
+
+- [[Decisions]] — 重要な判断と再検討条件
+- [[Feedback]] — 次回も守る指摘
+- [[Failures]] — 再発を防ぐ失敗パターン
+
+## 更新ルール
+
+- 一時的な状況はDailyまたはProjectへ置く
+- 新しい情報は出典と確認日を添える
+- 矛盾は追記で放置せず、現行内容を更新し履歴を残す
+- 月次で重複と期限切れを整理する
+```
+
+## 40_Memory/User.md
+
+```markdown
+# User
+
+長く変わらない情報だけを書く。
+
+## Profile
+
+- Name: [名前]
+- Language: [日本語]
+- Timezone: [Asia/Tokyo]
+- Role: [役割]
+
+## Preferences
+
+- Communication: [結論先 / 詳細重視など]
+- Working style: [朝に深い作業 / レビュー重視など]
+- Avoid: [避けたい表現・進め方]
+
+## Notes
+
+- 期限付きの状況や今日の感情はDailyへ置く
+- 推測でプロフィールを追加しない
+```
+
+## 50_Outputs/README.md
+
+```markdown
+# Outputs
+
+人へ渡せる完成物を置く。内部版と公開版を分ける。
+
+推奨Properties:
+
+```yaml
+type: output
+status: draft
+channel:
+source_checked: false
+approved: false
+publish_date:
+```
+
+外部公開や投稿は、`30_Rules/Publishing.md`の確認後に人が行う。
+```
+
+## 90_Archive/README.md
+
+```markdown
+# Archive
+
+終了したProject、無効になったルール、古い前提を置く。
+
+Archiveへ移すときは、次を確認する。
+
+- 現行ファイルから古いリンクが残っていないか
+- 再利用するDecision / Feedback / FailureをMemoryへ選別したか
+- 公開物と出典の関係が壊れないか
+- 廃止日と理由が必要か
+```
+
+## 99_Templates/Daily.md
+
+```markdown
+---
+type: daily
+date: {{date:YYYY-MM-DD}}
+---
+
+# {{date:YYYY-MM-DD}}
+
+## Focus
+
+- （記入）
+
+## Capture
+
+- （記入）
+
+## Work log
+
+- （記入）
+
+## Decisions made today
+
+- （記入）
+
+## Open loops
+
+- [ ] （記入）
+
+## Candidates for memory
+
+- Decision:
+- Feedback:
+- Failure:
+
+## End-of-day
+
+- Progress:
+- Blocker:
+- Next:
+```
+
+## 99_Templates/Decision.md
+
+```markdown
+---
+type: decision
+date: {{date:YYYY-MM-DD}}
+status: active
+owner:
+---
+
+# [Decision]
+
+## Context
+
+- （記入）
+
+## Decision
+
+- （記入）
+
+## Why
+
+- （記入）
+
+## Alternatives
+
+- （記入）
+
+## Evidence
+
+- （記入）
+
+## Consequences
+
+- （記入）
+
+## Revisit when
+
+- （記入）
+
+## Related project
+
+- （記入）
+```
+
+## 99_Templates/Knowledge.md
+
+```markdown
+---
+type: knowledge
+status: draft
+verified_on:
+---
+
+# [一つの主張または問い]
+
+## Summary
+
+- （記入）
+
+## My interpretation
+
+- （記入）
+
+## Use when
+
+- （記入）
+
+## Do not use when
+
+- （記入）
+
+## Evidence
+
+- [[Source note]]
+
+## Counterpoints / uncertainty
+
+- （記入）
+
+## Related
+
+- MOC:
+- Project:
+```
+
+## 99_Templates/Output.md
+
+```markdown
+---
+type: output
+status: draft
+channel:
+source_checked: false
+approved: false
+publish_date:
+---
+
+# [Output title]
+
+## Audience and purpose
+
+- （記入）
+
+## Content
+
+
+## Source map
+
+- Claim:
+  - Source:
+
+## Publication check
+
+- [ ] 最新仕様・料金・規約を確認した
+- [ ] 誇張表現を確認した
+- [ ] 第三者コンテンツの転載を確認した
+- [ ] 個人情報・秘密情報を除いた
+- [ ] 人が公開を承認した
+```
+
+## 99_Templates/Project.md
+
+```markdown
+---
+type: project
+status: planning
+owner:
+channel:
+due:
+source_checked: false
+---
+
+# [Project name]
+
+## Goal
+
+- Audience:
+- Outcome:
+- Why now:
+
+## Deliverables
+
+- [ ] （成果物を記入）
+
+## Scope
+
+- In:
+- Out:
+
+## Constraints
+
+- （記入）
+
+## References
+
+- MOC:
+- Sources:
+- Knowledge:
+
+## Decisions
+
+- （記入）
+
+## Current state
+
+- Completed:
+- In progress:
+- Blocked:
+
+## Next action
+
+- （記入）
+
+## Waiting for human confirmation
+
+- （記入）
+
+## Done when
+
+- [ ] 成果物が指定場所にある
+- [ ] 出典とリンクを確認した
+- [ ] 事実と提案を区別した
+- [ ] 変更範囲を確認した
+- [ ] 次回へ残す学びを選別した
+
+## Handoff
+
+- Summary:
+- Changed files:
+- Not changed:
+- Verification:
+- Remaining:
+```
+
+## 99_Templates/Source.md
+
+```markdown
+---
+type: source
+source_kind: official
+author:
+published:
+checked: {{date:YYYY-MM-DD}}
+url:
+---
+
+# [Source title]
+
+## Why this source matters
+
+- （記入）
+
+## Verified facts
+
+- （記入）
+
+## Claims requiring caution
+
+- （記入）
+
+## Relevant locations
+
+- Section / timestamp:
+
+## My notes
+
+- （記入）
+
+## Related knowledge
+
+- （記入）
+```
+
+## AGENTS.md
+
+```markdown
+# Vault共通ルール
+
+## オーナーと目的
+
+- オーナー: [名前]
+- 主な目的: [YouTube制作 / 事業運営 / 学習など]
+- 主な成果物: [台本 / スライド / 投稿下書きなど]
+
+## 応答と品質
+
+- 応答は日本語。コード、ファイル名、技術名は英語でもよい
+- 結果を先に伝え、説明は必要な分だけ付ける
+- 事実、推測、提案を区別する
+- 最新仕様、料金、規約は公式の一次情報で確認し、確認日を残す
+- 実機で確認していない操作を動作確認済みと表現しない
+
+## 安全
+
+- 削除、上書き、外部送信、公開、課金、自動投稿の前はオーナーへ確認する
+- APIキー、トークン、認証情報、秘密情報をVaultへ書かない
+- 公開文章は`30_Rules/Publishing.md`を確認する
+- 大量編集の前に変更対象を示し、復元手段を確認する
+
+## 編集範囲
+
+- 依頼されたファイルと範囲だけを変更する
+- 既存ファイルを大きく変える前に方針を示す
+- 中間物はProject配下、完成物は`50_Outputs`へ保存する
+- 第三者の字幕・全文コピーは公開用Outputへ含めない
+
+## 記憶
+
+- 安定した事実は`40_Memory/User.md`または`Business.md`へ置く
+- 重要な判断は`40_Memory/Decisions.md`へ置く
+- 次回も守る指摘は`40_Memory/Feedback.md`へ置く
+- 新しい失敗パターンは`40_Memory/Failures.md`へ置く
+- 一時的な状況はDailyまたはProjectへ置き、Memoryへ混ぜない
+- 週次レビューで重複・期限切れ・矛盾を整理する
+
+## 完了報告
+
+- 変えたファイル
+- 触っていない範囲
+- 検証したこと
+- 人の確認が残ること
+```
+
+## CLAUDE.md
+
+```markdown
+@AGENTS.md
+
+# Claude Code固有ルール
+
+- `CLAUDE.md`は入口として短く保つ。詳細は該当するRules、Project、Memoryを読む
+- Auto Memoryは操作上の学びに使い、安全ルールやProject進捗の正本にはしない
+- 文脈が大きくなったら`/context`で原因を確認し、Projectへ現在地を保存してから圧縮を検討する
+- 並行作業では担当ごとに出力ファイルを分け、同じファイルを同時編集しない
+```
+
+## HOME.md
+
+```markdown
+# HOME
+
+## 現在の焦点
+
+- 最優先Project: [[10_Projects/README]]
+- 今日の記録: [[01_Daily/README]]
+- 未整理: [[00_Inbox/README]]
+
+## 仕事の入口
+
+- [[03_MOCs/README|MOCs — テーマ別の地図]]
+- [[20_Areas/README|Areas — 継続領域]]
+- [[40_Memory/MEMORY|Memory — 長期記憶の索引]]
+- [[50_Outputs/README|Outputs — 完成物]]
+
+## ルール
+
+- [[30_Rules/Security]]
+- [[30_Rules/Publishing]]
+
+## 今週のレビュー
+
+- [ ] Inboxを整理した
+- [ ] Projectの現在地を更新した
+- [ ] 新しいDecision / Feedback / Failureを選別した
+- [ ] 古い情報をArchiveへ移した
+- [ ] バックアップから戻せる状態を確認した
+```
+
+## README.md
+
+```markdown
+# Obsidian × Claude Code 記憶構造テンプレート
+
+Claude CodeがVaultを読み書きし、人もObsidianから同じ内容を確認できる最小テンプレートです。`CLAUDE.md`から共有安全ルールの`AGENTS.md`を読み込みます。 フォルダを増やすことではなく、**入力 → 根拠 → 判断 → 制作 → 振り返り**を一周させるために使います。
+
+## 最初にすること
+
+1. このフォルダを複製し、ObsidianでVaultとして開く
+2. `CLAUDE.md`の`[ ]`部分を自分の運用へ合わせる
+3. `40_Memory/User.md`と`Business.md`へ、長く変わらない情報だけを書く
+4. `99_Templates/Project.md`から、現在進行中の仕事を一つ作る
+5. Claude Codeで、このVault直下を作業場所として開く
+6. 自動編集前にGit、Sync履歴、外部バックアップなど復元手段を用意する
+
+## 構造
+
+```text
+.
+├── AGENTS.md
+├── CLAUDE.md
+├── HOME.md
+├── 00_Inbox/
+├── 01_Daily/
+├── 02_Knowledge/
+├── 03_MOCs/
+├── 10_Projects/
+├── 20_Areas/
+├── 30_Rules/
+├── 40_Memory/
+├── 50_Outputs/
+├── 90_Archive/
+└── 99_Templates/
+```
+
+## 運用原則
+
+- `CLAUDE.md`は短い入口にする
+- 詳細な知識は別ノートへ置き、入口からリンクする
+- Raw、Source、Knowledge、Outputを区別する
+- 事実、推測、提案を区別する
+- Projectの進捗を長期Memoryへ混ぜない
+- Memoryへの昇格は週次レビューで人が決める
+- 自動編集の前に差分と復元手段を確認する
+
+## 最初の一周
+
+1. InboxまたはSourceへ材料を置く
+2. Knowledgeへ一つの主張として整理する
+3. MOCから関連ノートへ道を作る
+4. Projectで目的と完成条件を決める
+5. Outputを作る
+6. Decision、Feedback、Failure候補を人が選ぶ
+7. 週次レビューでArchiveとMemoryを整理する
+```
+</pre><div class="btns"><button class="btn" onclick="copyPrompt('p1',this)">📋 全文コピー</button><button class="btn ghost" onclick="downloadText('p1','obsidian-memory-template.md',this)">⬇ 全文ダウンロード（.md）</button><a class="btn ghost" href="https://github.com/fuuuuuuma/fable-5-obsidian-guide-ja/tree/main/kit/memory-template">テンプレート全ファイルを開く →</a><a class="btn ghost" href="./memory-template.html">HTMLで読む →</a></div></section>
+  <section id="kit2"><div class="kitno">KIT 2 / 4</div><h2><span class="no">2</span>Obsidian活用術100選</h2><p class="desc">収集、知識化、MOC、Project、AI記憶、コンテンツ制作、安全、レビューまで100項目。1項目ずつコピーできる専用ページです。</p><div class="linkcard"><div class="cnt">100個収録<small>カテゴリ別・1項目ずつコピーできます</small></div><a class="btn" href="./ideas100.html">活用術100選を開く →</a></div></section>
+  <section id="kit3"><div class="kitno">KIT 3 / 4</div><h2><span class="no">3</span>入れておくべきプラグイン集</h2><p class="desc">Core Pluginsから始め、検索・入力・タスク・バックアップを不足が見えた順に追加するための判断表です。</p><pre class="prompt" id="p3"># Obsidian 推奨プラグイン集
+
+最初から全部を入れないでください。まずCore Pluginsで一つのProjectを完了し、不足が明確になった順にCommunity Pluginsを追加します。確認日は2026年7月14日です。
+
+## 最初はCore Pluginsだけでよい
+
+| Plugin | 用途 | AIエージェントとの使い方 |
+|---|---|---|
+| **Daily Notes** | 日次の受信箱 | 作業ログと記憶候補を集め、週次で選別する |
+| **Templates** | ノート形式を統一 | Project、Source、Decisionの項目を固定する |
+| **Properties view** | メタデータ管理 | `status`や`source_checked`の表記揺れを減らす |
+| **Bases** | ローカルMarkdownの一覧・カード・表 | 企画、進捗、横展開をPropertiesから表示する |
+| **Backlinks** | 参照元の確認 | 主張がどの台本・企画で使われたか追う |
+| **Outgoing links** | リンク先の確認 | SourceやKnowledgeへの接続漏れを見つける |
+| **Canvas** | 構成・関係の検討 | 悩み、主張、根拠、実演、CTAを並べる |
+| **File recovery** | ローカルスナップショット | 誤編集から戻る補助。完全なバックアップにはしない |
+
+## 段階1：検索・入力・品質
+
+| Plugin | 向く人 | 主な用途 | 導入判断 |
+|---|---|---|---|
+| [Omnisearch](https://github.com/scambier/obsidian-omnisearch) | Vault内検索を強化したい | ノートと添付の全文検索 | 標準検索で不足したら入れる |
+| [QuickAdd](https://github.com/chhoumann/quickadd) | 定型ノートを素早く作りたい | Capture、Template、Macro | InboxやSourceの入力が定型化してから |
+| [Templater](https://github.com/SilentVoid13/Templater) | 標準Templates以上の自動化が必要 | 動的テンプレート、スクリプト | テンプレート項目が安定してから |
+| [Linter](https://github.com/platers/obsidian-linter) | MarkdownとPropertiesを統一したい | 見出し、空白、YAMLの整形 | 既存ルールと競合しない設定で小さく試す |
+| [Homepage](https://github.com/mirnovov/obsidian-homepage) | 起動時の入口を固定したい | HOMEやDashboardを開く | HOME運用が定着したら |
+
+## 段階2：タスク・データ・制作
+
+| Plugin | 向く人 | 主な用途 | 注意 |
+|---|---|---|---|
+| [Tasks](https://github.com/obsidian-tasks-group/obsidian-tasks) | 複数ノートのタスクを横断したい | 期限、繰り返し、クエリ | Project管理が複雑な場合に限定する |
+| [Dataview](https://github.com/blacksmithgu/obsidian-dataview) | Propertiesを高度に集計したい | クエリ、表、計算 | まずBasesで足りるか確認する |
+| [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin) | ノート内からPropertiesを操作したい | 入力UI、ボタン、表示 | 自動変更の範囲が見える設計にする |
+| [Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin) | 手描き図と説明資料を作りたい | 図解、注釈、構成検討 | Canvasとの役割を分ける |
+| [Calendar](https://github.com/liamcain/obsidian-calendar-plugin) | Daily Notesを日付から開きたい | カレンダー導線 | 日次運用をしている場合に有効 |
+| [Spaced Repetition](https://github.com/st3v3nmw/obsidian-spaced-repetition) | 暗記が必要な学習をする | フラッシュカード、復習 | 全ノートをカード化しない |
+
+## 段階3：同期・バックアップ
+
+| Plugin / 方法 | 用途 | 注意 |
+|---|---|---|
+| [Obsidian Git](https://github.com/Vinzent03/obsidian-git) | Gitで履歴と差分を残す | コンフリクト、秘密情報、リポジトリ容量を理解して使う |
+| [Local Backup](https://github.com/cgcel/obsidian-local-backup) | ローカルへ定期コピー | 同じ端末だけでは故障対策にならない |
+| Obsidian Sync | 端末間同期とVersion History | E2EEのパスワード管理とプランを公式で確認する |
+| OS / 外部ストレージのバックアップ | 端末故障や誤削除から復元 | 復元テストまで実施する |
+
+`File recovery`、Git、Sync、外部バックアップは役割が違います。一つだけで全リスクをカバーする前提にしません。
+
+## AI関連は目的を決めてから
+
+| Plugin | 概要 | 推奨度 |
+|---|---|---|
+| [Smart Connections](https://github.com/brianpetro/obsidian-smart-connections) | ローカル埋め込みを使った意味検索と関連ノート | 大きなVaultで通常検索が不足した場合に検討 |
+| [Copilot for Obsidian](https://github.com/logancyang/obsidian-copilot) | Vault内チャット、モデル接続 | 送信先、API費用、対象データを確認できる人向け |
+| [Claudian](https://github.com/YishenTu/claudian) | Obsidian内でClaude Codeを動かし、Vaultを作業場所にする | 上級者向け。小さなテストVaultから |
+
+### Claudianを「入れておくべき」に含めない理由
+
+ClaudianはMITライセンスで公開され、Claude CodeをVault内で扱える選択肢です。一方、Obsidian公式Community Pluginレジストリの説明には、Obsidianスタッフによる手動レビュー未実施と明記されています。また、設定したAIプロバイダーへ入力、ファイル内容、ツール出力が送られる場合があります。
+
+使う場合は次を先に確認します。
+
+- 個人情報や機密情報を含まないテストVaultで試す
+- 読み取り・書き込み・Shellの許可範囲を理解する
+- 利用するAIプロバイダーと保持条件を確認する
+- 自動編集前にGitまたはバックアップを作る
+- 変更差分を人がレビューする
+
+## 参考テンプレートにあっても一律採用しないもの
+
+参考リポジトリにはGit、Dataview、Excalidraw、Tasks、Templater、Meta Bindなど多数のプラグインが含まれます。しかし、同じ構成を複製すると、目的不明の設定、更新負担、権限リスクまで引き継ぎます。本資料では構造上の考え方だけを参考にし、プラグインは用途別に再選定しています。
+
+## 導入チェック
+
+- [ ] このPluginが解く具体的な問題を一文で言える
+- [ ] Core Pluginや標準機能では不足している
+- [ ] 公式Community Pluginレジストリで配布元を確認した
+- [ ] 更新状況、Issue、ライセンスを確認した
+- [ ] ファイル、ネットワーク、外部コマンドへの影響を理解した
+- [ ] 小さなVaultで試した
+- [ ] 無効化・復元の手順がある
+
+## 公式情報
+
+- [Obsidian Community Pluginsの安全性](https://obsidian.md/help/plugin-security)
+- [Obsidian Community Plugin registry](https://github.com/obsidianmd/obsidian-releases/blob/master/community-plugins.json)
+- [File recovery](https://obsidian.md/help/plugins/file-recovery)
+- [Obsidian Syncの暗号化](https://obsidian.md/help/sync/security)
+- [Sync Version History](https://obsidian.md/help/sync/version-history)
+</pre><div class="btns"><button class="btn" onclick="copyPrompt('p3',this)">📋 コピー</button><button class="btn ghost" onclick="downloadText('p3','recommended-plugins.md',this)">⬇ ダウンロード（.md）</button><a class="btn ghost" href="./plugins.html">HTMLで読む →</a></div></section>
+  <section id="kit4"><div class="kitno">KIT 4 / 4</div><h2><span class="no">4</span>その他の厳選メモアプリ</h2><p class="desc">Obsidian、Apple Notes、Notion、Cosense、Logseq、Anytypeなどを、ローカル性・共同編集・入力速度・リサーチで使い分けます。</p><pre class="prompt" id="p4"># その他の厳選メモ・リサーチアプリ
+
+結論から言うと、Claude Codeがローカルファイルを直接扱う運用ではObsidianが第一候補です。ただし、すべての人に同じ道具が合うわけではありません。目的が「最速の記録」「チーム共同編集」「出典付きリサーチ」「暗号化された個人空間」なら、別のアプリが自然です。
+
+確認日は2026年7月14日。プラン、料金、AI機能は変わりやすいため、導入時に公式情報を確認してください。
+
+## 先に選び方
+
+| 最優先 | 第一候補 | 理由 |
+|---|---|---|
+| Claude CodeとローカルMarkdownで制作 | **Obsidian** | ファイルを直接読み書きでき、リンク・Properties・Canvasを併用できる |
+| Apple製品で思いつきを最速記録 | **Apple Notes** | OS統合、スキャン、検索、ロックが使いやすい |
+| チームのWiki、DB、Projectを一つにする | **Notion** | 共同編集と構造化されたワークスペースが中心 |
+| チームで短い知識をリンクしながら育てる | **Cosense** | 軽い記述とリンクによる共同ナレッジに向く |
+| アウトライナー中心でローカル知識を作る | **Logseq** | ブロックとジャーナルを中心にしたオープンソースの知識基盤 |
+| 暗号化・Local-firstの個人空間 | **Anytype** | 鍵を自分で管理する暗号化とLocal-firstを重視 |
+| オブジェクト型で美しく整理 | **Capacities** | 人、書籍、会議、Projectなど型を先に決められる |
+| 見栄えのよい文書、共有、Apple系の操作感 | **Craft** | 文書、タスク、Daily、Whiteboard、共有をまとめやすい |
+| 複数資料を出典付きで横断 | **NotebookLM** | 選んだSourceに基づく回答と引用位置の確認に向く |
+| Web・PDF・画像を長期アーカイブして検索 | **Evernote** | Web Clipper、検索、OCRを中心に使いやすい |
+
+## 1. Apple Notes
+
+**向く人**: Apple製品を使い、入力摩擦を最小にしたい人。
+
+タグ、Smart Folders、書類スキャン、添付、ロック、検索などがOSへ統合されています。思いつき、手書き、画像、受領書を素早く残す用途では強力です。
+
+**Obsidianより向く場面**
+
+- iPhoneやiPadから迷わず記録したい
+- 複雑な知識構造より、日常のメモと検索を優先する
+- Apple ecosystemの共有・スキャン・ロックを使いたい
+
+**注意**
+
+ローカルMarkdownのフォルダをAIエージェントに直接編集させる設計ではありません。長期的なAIワークスペースにするなら、確定したメモだけをObsidianへ移す二段構成も考えられます。
+
+[Apple公式: NotesのタグとSmart Folders](https://support.apple.com/en-us/102288)
+
+## 2. Notion
+
+**向く人**: チームの文書、Wiki、Project、Databaseを一つのCloud workspaceで管理したい人。
+
+共同編集、権限、Database、Project、検索、AI機能がまとまっています。個人の思考より、チームが同じ状態を見る業務に向きます。
+
+**Obsidianより向く場面**
+
+- 複数人がブラウザから同時編集する
+- 顧客向けページや社内Wikiを共有する
+- DatabaseとProject管理をすぐ使いたい
+
+**注意**
+
+ローカルMarkdownを正本にする設計とは異なります。Export、API、権限、オフライン要件を確認します。個人の知識はObsidian、チームの公開状態はNotionという分担もできます。
+
+[Notion公式](https://www.notion.com/product)
+
+## 3. Cosense
+
+**向く人**: チームで短いページを気軽に書き、リンクから文脈を育てたい人。
+
+旧Scrapboxで、Helpfeelは「書くこととリンクを容易にし、経験を知識へ変える」サービスとして説明しています。厳密な階層を先に決めず、ページ同士のつながりから共同知を作る文化に向きます。
+
+**Obsidianより向く場面**
+
+- チーム全員の入力摩擦を下げたい
+- 短いメモとリンクをリアルタイムで共有したい
+- ローカルファイル管理より共同の場を優先する
+
+**注意**
+
+Cloud serviceであり、ローカルMarkdown Vaultとは運用が異なります。AIエージェント連携、Export、公開範囲、料金は導入前に現在の公式仕様を確認します。
+
+[Cosense公式](https://cosen.se/product)
+
+## 4. Logseq
+
+**向く人**: Journalとアウトライナーを中心に、ローカルで知識をつなげたい人。
+
+Privacy-first、open-sourceのknowledge baseとして提供され、DesktopとMobile、Whiteboards、Syncなどを展開しています。文章ファイル単位より、ブロック単位で考え、日々のJournalからリンクを作る人に合います。
+
+**Obsidianより向く場面**
+
+- 箇条書きで考えることが多い
+- Daily Journalを知識の中心にしたい
+- ブロック参照を多用したい
+
+**注意**
+
+Obsidianと似て見えても、ブロック中心の操作感とデータモデルが異なります。既存Vaultの移行を急がず、一週間のJournalで試します。
+
+[Logseq公式](https://logseq.com/downloads)
+
+## 5. Anytype
+
+**向く人**: 暗号化、Local-first、オフライン、データ主権を重視する人。
+
+公式Docsは、暗号化されたLocal-firstのCloud代替としてAnytypeを説明しています。鍵を利用者が管理し、ローカルネットワークでpeer-to-peer同期できる設計です。ノートだけでなく、型を持つオブジェクトや共有Spaceを扱います。
+
+**Obsidianより向く場面**
+
+- 暗号化と鍵の自己管理を優先する
+- ノート、メディア、Chatを一つのprivate spaceで扱いたい
+- オブジェクト型の構造が合う
+
+**注意**
+
+暗号鍵を自分で管理する責任があります。Markdownフォルダを外部エージェントが直接編集するObsidianと同じ前提では選べません。ExportとAI連携要件を試して判断します。
+
+[Anytype公式Docs](https://doc.anytype.io/anytype-docs)
+
+## 6. Capacities
+
+**向く人**: ファイルやフォルダより、Person、Book、Meeting、Projectなど「何の情報か」で整理したい人。
+
+CapacitiesはすべてをObjectとObject Typeとして扱い、Properties、Templates、複数View、backlinks、Daily Notesを提供します。複雑なPlugin設定をせず、構造化された個人知識を作りたい場合に向きます。
+
+**Obsidianより向く場面**
+
+- フォルダ設計をしたくない
+- 書籍、人物、会議など同じ型のノートが多い
+- 見た目と構造を早く整えたい
+
+**注意**
+
+Obsidianのようなファイルベースの自由度とは交換関係があります。外部AIがどこまで読み書きできるか、Export後に構造が保たれるかを試します。
+
+[Capacities公式](https://capacities.io/product)
+
+## 7. Craft
+
+**向く人**: 見栄えのよい文書、タスク、Daily、Whiteboard、共有を滑らかに使いたい人。
+
+Craftは文書、タスク、Calendar、Whiteboards、Daily Notesを一つにまとめ、共同編集とoffline利用を提供しています。2026年時点の公式サイトではMCP接続やClaude Codeなどとの連携も案内されています。
+
+**Obsidianより向く場面**
+
+- そのまま共有できる美しい文書を作りたい
+- Apple系のnative appらしい操作感を重視する
+- 個人メモと小規模チームの文書を近づけたい
+
+**注意**
+
+AI連携は魅力的ですが、ローカルMarkdown Vaultを正本にする方式とは異なります。MCPやAPIの権限、同期、Export、料金を現在の仕様で確認します。
+
+[Craft公式](https://www.craft.do/)
+
+## 8. NotebookLM
+
+**向く人**: PDF、Web、YouTube、音声、Google Docsなど、選んだ資料を出典付きで横断したい人。
+
+NotebookLMはSourceに基づいて回答し、引用位置へ戻れるResearch assistantです。Study Guide、Briefing、Audio Overview、Mind Mapなどへ変換できます。YouTubeは公開動画かつ字幕がある場合、字幕テキストがSourceとして使われます。
+
+**Obsidianより向く場面**
+
+- 複数資料の内容を出典付きで比較する
+- 長いPDFやYouTubeの論点を先に把握する
+- 学習用の音声・ガイド・Mind Mapを作る
+
+**注意**
+
+NotebookLMは自分の長期記憶とProject管理の正本ではなく、調査補助として使うと整理しやすいです。権利のない資料をアップロードせず、重要な結論は元Sourceで確認します。
+
+[NotebookLM公式ヘルプ](https://support.google.com/notebooklm/answer/16164461)
+
+## 9. Evernote
+
+**向く人**: Web、PDF、画像、書類を長期アーカイブし、検索で取り出したい人。
+
+Web Clipper、添付、OCRを含む検索、タスクなどを一つにまとめやすく、過去資料を「保管して後から探す」用途に向きます。
+
+**Obsidianより向く場面**
+
+- Webページや受領資料の保存が中心
+- フォルダやリンクを設計せず検索で取り出したい
+- 過去の画像や文書をOCRで探したい
+
+**注意**
+
+Cloud serviceとSubscriptionを前提に検討します。AIエージェントの作業ディレクトリというより、資料アーカイブとしての役割が自然です。
+
+[Evernote公式](https://evernote.com/features)
+
+## 組み合わせるなら
+
+### 制作者向け
+
+```text
+Apple Notes: 外出中の最速キャプチャ
+NotebookLM: 選んだ資料の出典付き横断
+Obsidian: 自分の判断・Project・Source・完成物
+Notion: チームへ共有する進捗と公開Wiki
+```
+
+アプリ間ですべてを双方向同期しようとすると、重複と競合が増えます。各アプリの正本を決めます。例えば「思いつきの正本はDailyへ移した時点」「制作の正本はObsidian」「チーム公開状態の正本はNotion」と定義します。
+
+## 乗り換え判断の5問
+
+1. データの正本はローカルかCloudか
+2. 一人で使うか、チームで同時編集するか
+3. ファイル、ブロック、オブジェクトのどれで考えやすいか
+4. AIに読ませるデータ範囲と保持条件を説明できるか
+5. Export後に、リンク・Properties・添付をどこまで再利用できるか
+
+新しいアプリの機能数ではなく、現在の仕事が一周するかで選びます。
+</pre><div class="btns"><button class="btn" onclick="copyPrompt('p4',this)">📋 コピー</button><button class="btn ghost" onclick="downloadText('p4','other-note-apps.md',this)">⬇ ダウンロード（.md）</button><a class="btn ghost" href="./note-apps.html">HTMLで読む →</a></div></section>
+  <section><h2><span class="no">✓</span>受け取り方・使い方</h2><ol class="steps"><li>記憶構造テンプレートを複製し、現在のProjectを一つだけ入れます</li><li>100選から今の課題に近いものを3つ選び、1週間試します</li><li>プラグインは不足が分かってから追加します</li><li>公開・削除・大量編集の前は、差分と復元手段を確認します</li></ol><div class="note"><b>ポイント：</b>すべてを一度に導入せず、一つのProjectをSourceからOutputまで一周させてください。</div></section><footer>🎁 このキットは自由に使ってください。 ／ <a href="https://fuuuuuuma.github.io/fable-5-obsidian-guide-ja/onepager.html">1枚まとめ資料</a>・<a href="https://fuuuuuuma.github.io/fable-5-obsidian-guide-ja/slides.html">スライド</a>へ戻る</footer></div><script>
+function copyTextWithFallback(text){
+  function fallback(){
+    try{ var ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      var ok=document.execCommand('copy'); ta.remove(); return ok; }catch(e){ return false; }
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){return true;}).catch(fallback);
+  }
+  return Promise.resolve(fallback());
+}
+function showCopyResult(btn, ok){
+  var orig=btn.getAttribute('data-orig')||btn.textContent; btn.setAttribute('data-orig',orig);
+  btn.textContent = ok ? '✔ コピーしました！' : '✖ コピーできません。⬇ダウンロードをどうぞ';
+  setTimeout(function(){ btn.textContent=orig; }, ok?1800:3500);
+}
+async function copyPrompt(id, btn){
+  var ok=await copyTextWithFallback(document.getElementById(id).textContent);
+  showCopyResult(btn, ok);
+}
+function downloadText(id, filename, btn){
+  try{
+    var text=document.getElementById(id).textContent;
+    var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a'); a.href=url; a.download=filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }catch(e){ if(btn){ var o=btn.textContent; btn.textContent='✖ 保存できません。上のコピーをどうぞ'; setTimeout(function(){btn.textContent=o;},3500); } }
+}
+</script></body></html>
