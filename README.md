@@ -181,7 +181,7 @@ Canvasは、ノート、添付、Webページを2次元に並べるCore Plugin�
 
 ### Obsidian CLI
 
-Obsidian CLIを使える環境では、Claude Codeから対象Vaultやファイルを明示し、検索・作成・Properties更新などのアプリ操作を加えられます。利用には対応するObsidianのバージョンや設定が必要です。撮影・導入時は[Obsidian CLI公式ヘルプ](https://obsidian.md/help/cli)で現在の条件を確認してください。
+Obsidian CLIを使える環境では、Claude Codeから対象Vaultやファイルを明示し、検索・作成・Properties更新などのアプリ操作を加えられます。利用には対応するObsidianのバージョンや設定が必要です。導入時は[Obsidian CLI公式ヘルプ](https://obsidian.md/help/cli)で現在の条件を確認してください。
 
 ## 仕事別の活用例
 
@@ -263,7 +263,7 @@ AI関連Pluginは、Vaultの内容や入力、ツール出力を外部プロバ�
 
 ### Day 2
 
-AGENTS.mdの名前、目的、成果物、安全、保存先を調整します。Claude Codeを使う場合はCLAUDE.mdを短い入口にし、共通ルールをAGENTS.mdへ寄せます。User.mdとBusiness.mdには長く変わらない情報だけを数項目書きます。
+CLAUDE.mdをClaude Codeの短い入口にし、公開確認や秘密情報などの共有安全ルールはAGENTS.mdへ置きます。User.mdとBusiness.mdには長く変わらない情報だけを数項目書きます。
 
 ### Day 3
 
@@ -300,7 +300,7 @@ InboxとProjectを整理し、次回も使うDecision・Feedback・Failureだけ
 
 ### AIのAuto Memoryだけでは足りませんか？
 
-Auto Memoryは操作上の学びや環境固有の補助には便利ですが、安全ルール、Projectの進捗、公開基準、事業の正本を任せきりにしません。人がObsidianで確認でき、CodexとClaude Codeの両方から同じ内容を読めるMarkdownを正本にします。
+Auto Memoryは操作上の学びや環境固有の補助には便利ですが、安全ルール、Projectの進捗、公開基準、事業の正本を任せきりにしません。人がObsidianで確認でき、Claude Codeから同じ内容を読めるMarkdownを正本にします。
 
 ### Obsidian SyncとGitはどちらを使いますか？
 
@@ -347,7 +347,6 @@ SourceとKnowledgeを分離し、重要な主張にはURL、該当箇所、確�
 
 ## 公式情報・参考資料
 
-- [OpenAI GPT-5.6](https://openai.com/index/gpt-5-6/)
 - [Anthropic Claude Fable 5](https://www.anthropic.com/news/claude-fable-5-mythos-5)
 - [Obsidian CLI](https://obsidian.md/help/cli)
 - [Obsidian Bases](https://obsidian.md/help/bases)
